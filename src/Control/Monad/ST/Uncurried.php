@@ -1,65 +1,105 @@
 <?php
 
-$mkSTFn1 = function($fn) use (&$mkSTFn1) {
-    return function($x) use ($fn) { return $fn($x)(); };
+$mkSTFn1 = function ($fn) {
+    return function ($x) use ($fn) {
+        return $fn($x)();
+    };
 };
-$mkSTFn2 = function($fn) use (&$mkSTFn2) {
-    return function($a, $b) use ($fn) { return $fn($a, $b)(); };
+$mkSTFn2 = function ($fn) {
+    return function ($a, $b) use ($fn) {
+        return $fn($a, $b)();
+    };
 };
-$mkSTFn3 = function($fn) use (&$mkSTFn3) {
-    return function($a, $b, $c) use ($fn) { return $fn($a, $b, $c)(); };
+$mkSTFn3 = function ($fn) {
+    return function ($a, $b, $c) use ($fn) {
+        return $fn($a, $b, $c)();
+    };
 };
-$mkSTFn4 = function($fn) use (&$mkSTFn4) {
-    return function($a, $b, $c, $d) use ($fn) { return $fn($a, $b, $c, $d)(); };
+$mkSTFn4 = function ($fn) {
+    return function ($a, $b, $c, $d) use ($fn) {
+        return $fn($a, $b, $c, $d)();
+    };
 };
-$mkSTFn5 = function($fn) use (&$mkSTFn5) {
-    return function($a, $b, $c, $d, $e) use ($fn) { return $fn($a, $b, $c, $d, $e)(); };
+$mkSTFn5 = function ($fn) {
+    return function ($a, $b, $c, $d, $e) use ($fn) {
+        return $fn($a, $b, $c, $d, $e)();
+    };
 };
-$mkSTFn6 = function($fn) use (&$mkSTFn6) {
-    return function($a, $b, $c, $d, $e, $f) use ($fn) { return $fn($a, $b, $c, $d, $e, $f)(); };
+$mkSTFn6 = function ($fn) {
+    return function ($a, $b, $c, $d, $e, $f) use ($fn) {
+        return $fn($a, $b, $c, $d, $e, $f)();
+    };
 };
-$mkSTFn7 = function($fn) use (&$mkSTFn7) {
-    return function($a, $b, $c, $d, $e, $f, $g) use ($fn) { return $fn($a, $b, $c, $d, $e, $f, $g)(); };
+$mkSTFn7 = function ($fn) {
+    return function ($a, $b, $c, $d, $e, $f, $g) use ($fn) {
+        return $fn($a, $b, $c, $d, $e, $f, $g)();
+    };
 };
-$mkSTFn8 = function($fn) use (&$mkSTFn8) {
-    return function($a, $b, $c, $d, $e, $f, $g, $h) use ($fn) { return $fn($a, $b, $c, $d, $e, $f, $g, $h)(); };
+$mkSTFn8 = function ($fn) {
+    return function ($a, $b, $c, $d, $e, $f, $g, $h) use ($fn) {
+        return $fn($a, $b, $c, $d, $e, $f, $g, $h)();
+    };
 };
-$mkSTFn9 = function($fn) use (&$mkSTFn9) {
-    return function($a, $b, $c, $d, $e, $f, $g, $h, $i) use ($fn) { return $fn($a, $b, $c, $d, $e, $f, $g, $h, $i)(); };
+$mkSTFn9 = function ($fn) {
+    return function ($a, $b, $c, $d, $e, $f, $g, $h, $i) use ($fn) {
+        return $fn($a, $b, $c, $d, $e, $f, $g, $h, $i)();
+    };
 };
-$mkSTFn10 = function($fn) use (&$mkSTFn10) {
-    return function($a, $b, $c, $d, $e, $f, $g, $h, $i, $j) use ($fn) { return $fn($a, $b, $c, $d, $e, $f, $g, $h, $i, $j)(); };
+$mkSTFn10 = function ($fn) {
+    return function ($a, $b, $c, $d, $e, $f, $g, $h, $i, $j) use ($fn) {
+        return $fn($a, $b, $c, $d, $e, $f, $g, $h, $i, $j)();
+    };
 };
 
-$runSTFn1 = function($fn, $a) use (&$runSTFn1) {
-    return function() use ($fn, $a) { return $fn($a); };
+$runSTFn1 = function ($fn, $a) {
+    return function () use ($fn, $a) {
+        return $fn($a);
+    };
 };
-$runSTFn2 = function($fn, $a, $b) use (&$runSTFn2) {
-    return function() use ($fn, $a, $b) { return $fn($a, $b); };
+$runSTFn2 = function ($fn, $a, $b) {
+    return function () use ($fn, $a, $b) {
+        return $fn($a, $b);
+    };
 };
-$runSTFn3 = function($fn, $a, $b, $c) use (&$runSTFn3) {
-    return function() use ($fn, $a, $b, $c) { return $fn($a, $b, $c); };
+$runSTFn3 = function ($fn, $a, $b, $c) {
+    return function () use ($fn, $a, $b, $c) {
+        return $fn($a, $b, $c);
+    };
 };
-$runSTFn4 = function($fn, $a, $b, $c, $d) use (&$runSTFn4) {
-    return function() use ($fn, $a, $b, $c, $d) { return $fn($a, $b, $c, $d); };
+$runSTFn4 = function ($fn, $a, $b, $c, $d) {
+    return function () use ($fn, $a, $b, $c, $d) {
+        return $fn($a, $b, $c, $d);
+    };
 };
-$runSTFn5 = function($fn, $a, $b, $c, $d, $e) use (&$runSTFn5) {
-    return function() use ($fn, $a, $b, $c, $d, $e) { return $fn($a, $b, $c, $d, $e); };
+$runSTFn5 = function ($fn, $a, $b, $c, $d, $e) {
+    return function () use ($fn, $a, $b, $c, $d, $e) {
+        return $fn($a, $b, $c, $d, $e);
+    };
 };
-$runSTFn6 = function($fn, $a, $b, $c, $d, $e, $f) use (&$runSTFn6) {
-    return function() use ($fn, $a, $b, $c, $d, $e, $f) { return $fn($a, $b, $c, $d, $e, $f); };
+$runSTFn6 = function ($fn, $a, $b, $c, $d, $e, $f) {
+    return function () use ($fn, $a, $b, $c, $d, $e, $f) {
+        return $fn($a, $b, $c, $d, $e, $f);
+    };
 };
-$runSTFn7 = function($fn, $a, $b, $c, $d, $e, $f, $g) use (&$runSTFn7) {
-    return function() use ($fn, $a, $b, $c, $d, $e, $f, $g) { return $fn($a, $b, $c, $d, $e, $f, $g); };
+$runSTFn7 = function ($fn, $a, $b, $c, $d, $e, $f, $g) {
+    return function () use ($fn, $a, $b, $c, $d, $e, $f, $g) {
+        return $fn($a, $b, $c, $d, $e, $f, $g);
+    };
 };
-$runSTFn8 = function($fn, $a, $b, $c, $d, $e, $f, $g, $h) use (&$runSTFn8) {
-    return function() use ($fn, $a, $b, $c, $d, $e, $f, $g, $h) { return $fn($a, $b, $c, $d, $e, $f, $g, $h); };
+$runSTFn8 = function ($fn, $a, $b, $c, $d, $e, $f, $g, $h) {
+    return function () use ($fn, $a, $b, $c, $d, $e, $f, $g, $h) {
+        return $fn($a, $b, $c, $d, $e, $f, $g, $h);
+    };
 };
-$runSTFn9 = function($fn, $a, $b, $c, $d, $e, $f, $g, $h, $i) use (&$runSTFn9) {
-    return function() use ($fn, $a, $b, $c, $d, $e, $f, $g, $h, $i) { return $fn($a, $b, $c, $d, $e, $f, $g, $h, $i); };
+$runSTFn9 = function ($fn, $a, $b, $c, $d, $e, $f, $g, $h, $i) {
+    return function () use ($fn, $a, $b, $c, $d, $e, $f, $g, $h, $i) {
+        return $fn($a, $b, $c, $d, $e, $f, $g, $h, $i);
+    };
 };
-$runSTFn10 = function($fn, $a, $b, $c, $d, $e, $f, $g, $h, $i, $j) use (&$runSTFn10) {
-    return function() use ($fn, $a, $b, $c, $d, $e, $f, $g, $h, $i, $j) { return $fn($a, $b, $c, $d, $e, $f, $g, $h, $i, $j); };
+$runSTFn10 = function ($fn, $a, $b, $c, $d, $e, $f, $g, $h, $i, $j) {
+    return function () use ($fn, $a, $b, $c, $d, $e, $f, $g, $h, $i, $j) {
+        return $fn($a, $b, $c, $d, $e, $f, $g, $h, $i, $j);
+    };
 };
 
 $exports['mkSTFn1'] = $mkSTFn1;
