@@ -1,80 +1,92 @@
 <?php
+declare(strict_types=1);
 
-$map_ = function ($f, $a) {
-    return function () use ($f, $a) {
+namespace Control\Monad\ST\Internal;
+
+function map_(callable $f, callable $a): \Closure
+{
+    return static function () use ($f, $a): mixed {
         return $f($a());
     };
-};
-$bind_ = function ($a, $f) {
-    return function () use ($a, $f) {
+}
+
+function bind_(callable $a, callable $f): \Closure
+{
+    return static function () use ($a, $f): mixed {
         return $f($a())();
     };
-};
-$pure_ = function ($a) {
-    return function () use ($a) {
+}
+
+function pure_(mixed $a): \Closure
+{
+    return static function () use ($a): mixed {
         return $a;
     };
-};
-$new = function ($val) {
-    return function () use ($val) {
+}
+
+#[\PhpursExport('new')]
+function newRef(mixed $val): \Closure
+{
+    return static function () use ($val): object {
         return (object) ['value' => $val];
     };
-};
-$read = function ($ref) {
-    return function () use ($ref) {
+}
+
+function read(object $ref): \Closure
+{
+    return static function () use ($ref): mixed {
         return $ref->value;
     };
-};
-$modifyImpl = function ($f, $ref) {
-    return function () use ($f, $ref) {
+}
+
+function modifyImpl(callable $f, object $ref): \Closure
+{
+    return static function () use ($f, $ref): mixed {
         $t = $f($ref->value);
         $ref->value = $t->state;
         return $t->value;
     };
-};
-$write = function ($val, $ref) {
-    return function () use ($val, $ref) {
+}
+
+function write(mixed $val, object $ref): \Closure
+{
+    return static function () use ($val, $ref): mixed {
         $ref->value = $val;
         return $val;
     };
-};
-$run = function ($f) {
+}
+
+function run(callable $f): mixed
+{
     return $f();
-};
-$while = function ($f, $a) {
-    return function () use ($f, $a) {
+}
+
+#[\PhpursExport('while')]
+function whileLoop(callable $f, callable $a): \Closure
+{
+    return static function () use ($f, $a): void {
         while ($f()) {
             $a();
         }
-        return null;
     };
-};
-$for = function ($lo, $hi, $f) {
-    return function () use ($lo, $hi, $f) {
+}
+
+#[\PhpursExport('for')]
+function forLoop(int $lo, int $hi, callable $f): \Closure
+{
+    return static function () use ($lo, $hi, $f): void {
         for ($i = $lo; $i < $hi; $i++) {
             $f($i)();
         }
-        return null;
     };
-};
-$foreach = function ($as, $f) {
-    return function () use ($as, $f) {
+}
+
+#[\PhpursExport('foreach')]
+function foreachLoop(array $as, callable $f): \Closure
+{
+    return static function () use ($as, $f): void {
         foreach ($as as $a) {
             $f($a)();
         }
-        return null;
     };
-};
-
-$exports['map_'] = $map_;
-$exports['bind_'] = $bind_;
-$exports['pure_'] = $pure_;
-$exports['new'] = $new;
-$exports['read'] = $read;
-$exports['modifyImpl'] = $modifyImpl;
-$exports['write'] = $write;
-$exports['run'] = $run;
-$exports['while'] = $while;
-$exports['for'] = $for;
-$exports['foreach'] = $foreach;
-return $exports;
+}
